@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, LifeBuoy, Monitor, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
+import ScrollCue from "../components/ScrollCue";
 import "./AboutUs.css";
 
 const waysWeHelp = [
@@ -35,6 +36,12 @@ export default function AboutUs() {
   return (
     <main className="about-page">
       <section className="about-hero" aria-labelledby="about-title">
+        <img
+          className="about-hero__background"
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=85"
+          alt=""
+          fetchPriority="high"
+        />
         <div className="about-hero__inner">
           <div className="about-hero__copy">
             <motion.span {...fadeUp()} className="about-hero__eyebrow">
@@ -59,24 +66,8 @@ export default function AboutUs() {
               </Link>
             </motion.div>
           </div>
-
-          <div className="about-hero__visual">
-            <figure className="about-hero__main-image">
-              <img
-                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000&q=85"
-                alt="A laptop set up for digital work"
-                fetchPriority="high"
-              />
-            </figure>
-            <figure className="about-hero__support-image">
-              <img
-                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&q=80"
-                alt="People collaborating around a laptop"
-                loading="lazy"
-              />
-            </figure>
-          </div>
         </div>
+        <ScrollCue targetId="about-services" label="Scroll to explore" />
       </section>
 
       <section

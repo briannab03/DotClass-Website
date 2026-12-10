@@ -361,26 +361,6 @@
   transform: scale(0.96) translateY(0);
 }
 
-.services-cta .btn-cta-outline {
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: var(--white);
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border-radius: 10px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.services-cta .btn-cta-outline:hover {
-  background: #ffffff;
-  color: var(--black);
-  border-color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.services-cta .btn-cta-outline:active {
-  transform: scale(0.96) translateY(0);
-}
-
 /* Standalone technical support offer */
 .software-support {
   padding: clamp(3rem, 7vw, 6rem) var(--page-padding, 1rem);

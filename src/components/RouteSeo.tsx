@@ -18,7 +18,12 @@ const ROUTE_METADATA: Record<string, { title: string; description: string }> = {
   "/services": {
     title: "Services | DotClass",
     description:
-      "Explore the digital and technology services DotClass provides to help organizations improve their online experiences.",
+      "Explore DotClass web, app, automation, maintenance, quality assurance, load testing, and software technical support services.",
+  },
+  "/software-technical-support": {
+    title: "Software Technical Support | DotClass",
+    description:
+      "Remote and in-person software technical support for individuals and businesses in Kingston and St. Andrew.",
   },
   ...(CAREERS_PAGE_ENABLED ? {
     "/careers": {

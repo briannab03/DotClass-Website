@@ -9,6 +9,7 @@ const publicRoutes = [
   "/",
   "/about",
   "/services",
+  "/software-technical-support",
   ...(CAREERS_PAGE_ENABLED ? ["/careers" as const] : []),
   "/contact",
 ] as const;
@@ -61,9 +62,12 @@ describe("rendered production metadata", () => {
     cleanup();
   });
 
-  it("does not render a scroll cue on About", () => {
+  it("links the About scroll cue to its next section", () => {
     renderAppAt("/about");
-    expect(screen.queryByRole("link", { name: /scroll down/i })).not.toBeInTheDocument();
+    const cue = screen.getByRole("link", { name: /scroll to explore/i });
+
+    expect(cue).toHaveAttribute("href", "#about-services");
+    expect(document.getElementById("about-services")).not.toBeNull();
     cleanup();
   });
 
@@ -73,6 +77,20 @@ describe("rendered production metadata", () => {
 
     expect(link).toHaveAttribute("href", "#digital-services");
     expect(document.getElementById("digital-services")).not.toBeNull();
+    expect(screen.queryByRole("link", { name: /scroll to explore/i })).not.toBeInTheDocument();
+  });
+
+  it("adds a direct Tech Support link and route-specific metadata", () => {
+    renderAppAt("/software-technical-support");
+    const description = document.head.querySelector<HTMLMetaElement>('meta[name="description"]');
+
+    expect(screen.getByRole("link", { name: "Tech Support" })).toHaveAttribute(
+      "href",
+      "/software-technical-support",
+    );
+    expect(screen.getByRole("heading", { name: /software technical support/i })).toBeVisible();
+    expect(document.title).toBe("Software Technical Support | DotClass");
+    expect(description?.content).toMatch(/remote and in-person software technical support/i);
   });
 
   it("describes DotClass as a digital-services and support company on About", () => {

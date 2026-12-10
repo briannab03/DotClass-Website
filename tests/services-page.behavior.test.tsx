@@ -42,4 +42,53 @@ describe("Services page layout", () => {
     expect(link).toHaveAttribute("href", "#digital-services");
     expect(container.querySelector("#digital-services")).not.toBeNull();
   });
+
+  it("uses one clear contact action in the closing call to action", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <ServicesPage />
+      </MemoryRouter>,
+    );
+    const closingCta = container.querySelector("section.services-cta");
+
+    if (!closingCta) {
+      throw new Error("Services closing call to action was not rendered");
+    }
+
+    const links = within(closingCta).getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveTextContent(/discuss your project/i);
+    expect(links[0]).toHaveAttribute("href", "/contact");
+  });
+
+  it("introduces software support below the digital services and links to its landing page", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <ServicesPage />
+      </MemoryRouter>,
+    );
+    const grid = container.querySelector(".services-grid");
+    const feature = container.querySelector(".software-support-feature");
+
+    if (!grid || !feature) {
+      throw new Error("Services grid or software support feature was not rendered");
+    }
+
+    expect(grid.compareDocumentPosition(feature) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(feature).getByRole("heading", {
+      name: /software technical support/i,
+    })).toBeVisible();
+    expect(within(feature).getByRole("link", {
+      name: /explore tech support/i,
+    })).toHaveAttribute("href", "/software-technical-support");
+    expect(within(feature).getByRole("link", { name: /contact us/i }))
+      .toHaveAttribute("href", "/contact");
+    expect(within(feature).getByText(/weekdays, 9:00 a\.m\.–6:00 p\.m\. jamaica time/i))
+      .toBeVisible();
+    expect(within(feature).getByText(/weekdays, 11:00 a\.m\.–6:00 p\.m\. in kingston and st\. andrew/i))
+      .toBeVisible();
+    expect(within(feature).getByText(/appointment-only.*agree on a meeting location and time/i))
+      .toBeVisible();
+    expect(container.querySelector(".software-support-categories")).toBeNull();
+  });
 });

@@ -14,6 +14,7 @@ const MENU_ITEMS = [
   { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
   { label: "Services", path: "/services" },
+  { label: "Tech Support", path: "/software-technical-support" },
   ...(CAREERS_PAGE_ENABLED ? [{ label: "Careers", path: "/careers" }] : []),
   { label: "Contact Us", path: "/contact" },
 ];

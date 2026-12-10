@@ -80,7 +80,7 @@ describe("approved careers behavior", () => {
 });
 
 describe("approved production content decisions", () => {
-  it.each(["/", "/about", "/services", "/contact"])(
+  it.each(["/", "/about", "/services", "/software-technical-support", "/contact"])(
     "neutralizes unverified visible claims on %s",
     (route) => {
       renderAppAt(route);
