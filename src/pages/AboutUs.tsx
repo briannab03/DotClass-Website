@@ -38,7 +38,7 @@ export default function AboutUs() {
       <section className="about-hero" aria-labelledby="about-title">
         <img
           className="about-hero__background"
-          src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=85"
+          src="/AboutUsPageImage.png"
           alt=""
           fetchPriority="high"
         />
