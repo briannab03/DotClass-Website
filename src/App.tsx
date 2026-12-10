@@ -8,6 +8,7 @@ import EliteNavbar from "./components/EliteNavbar";
 import Footer from "./components/Footer";
 import RouteSeo from "./components/RouteSeo";
 import NotFoundPage from "./pages/NotFoundPage";
+import { CAREERS_PAGE_ENABLED } from "./constants/features";
 
 export default function App() {
   return (
@@ -20,7 +21,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/careers" element={<Careers />} />
+          {CAREERS_PAGE_ENABLED && <Route path="/careers" element={<Careers />} />}
           <Route path="/about" element={<AboutUs />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

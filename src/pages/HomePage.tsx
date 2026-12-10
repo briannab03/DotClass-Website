@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import MovingBackground from '../components/MovingBackground'
+import ScrollCue from '../components/ScrollCue'
 import { useInView } from '../hooks/useInView'
 import './HomePage.css'
 
@@ -16,8 +17,9 @@ export default function HomePage() {
               <em>Digital</em> solutions for people and their businesses
             </h1>
             <p className="hero-subtitle hero-subtitle--stagger">
-              We transform companies digitally. From websites and apps to automation,
-              maintenance, QA, and load testing. We deliver end-to-end software solutions.
+              We build websites, apps, and automated systems, and provide software-focused
+              technical support for businesses and individuals. From maintenance and QA
+              to load testing, we help keep technology working.
             </p>
             <div className="hero-cta hero-cta--stagger">
               <Link to="/services" className="btn btn-primary">
@@ -28,10 +30,15 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+          <ScrollCue targetId="home-approach" label="Scroll down to learn more" />
         </MovingBackground>
       </section>
 
-      <section className="approach-section" ref={approachRef as React.RefObject<HTMLElement>}>
+      <section
+        id="home-approach"
+        className="approach-section scroll-cue-target"
+        ref={approachRef as React.RefObject<HTMLElement>}
+      >
         <div className={`approach-inner ${approachInView ? 'approach-inner--visible' : ''}`}>
           <p className="approach-lead">
             We don't just deliver projects, we <em>own outcomes</em>.

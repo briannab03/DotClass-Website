@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
+import { CAREERS_PAGE_ENABLED } from "../constants/features";
 
 export default function Navbar() {
   const menuItems = [
     "Home",
     "About Us",
     "Services",
-    "Careers",
+    ...(CAREERS_PAGE_ENABLED ? ["Careers"] : []),
     "Contact Us",
   ];
 
@@ -22,7 +23,7 @@ export default function Navbar() {
           </div>
 
           <span className="font-semibold text-lg tracking-tight">
-            <img src="/dotclass-logo.svg" alt="DotClass Logo" className="h-6" />
+            <img src="/dotclass-logo.png" alt="DotClass Logo" className="h-6" />
             {/* <h2>Technology Solutions</h2> */}
           </span>
         </div>

@@ -1,41 +1,77 @@
-import { Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import {
   CONTACT_EMAIL,
   WHATSAPP_HREF,
 } from "../constants/contact";
+import "./ContactPage.css";
 
 export default function ContactPage() {
   return (
-    <section className="pt-8 md:pt-12 pb-24 px-4 sm:px-8">
-      <div className="min-h-[60vh] bg-gradient-to-br from-[#E0EADB] via-white to-[#F6F9F3] flex items-center justify-center py-12 md:p-12 antialiased">
-        <div className="w-full max-w-2xl bg-white/70 backdrop-blur-3xl border border-white/40 shadow-2xl rounded-[32px] md:rounded-[44px] p-8 sm:p-12 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight text-gray-900 mb-4">
-            Contact Our Team
-          </h1>
-          <p className="text-gray-600 text-sm leading-relaxed mb-10 max-w-md mx-auto">
-            Reach us directly by email or WhatsApp. We respond to business enquiries,
-            support requests, and project discussions during business hours.
+    <section className="contact-page">
+      <div className="contact-page__shell">
+        <div className="contact-page__intro">
+          <span className="contact-page__eyebrow">
+            <span className="contact-page__eyebrow-dot" />
+            Get in touch
+          </span>
+          <h1>Let's make your next tech step a good one.</h1>
+          <p className="contact-page__lead">
+            Have an idea to build, a system to improve, or a tech issue to solve?
+            Reach out and tell us what you need.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-[#47BA74] to-[#3ea664] text-white font-semibold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-shadow w-full sm:w-auto justify-center"
-            >
-              <Mail size={20} aria-hidden="true" />
-              Email
+          <div className="contact-page__prompt">
+            <div>
+              <h2>Start with the details</h2>
+              <p>
+                A little context about your project or support question helps us
+                understand how to help.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside className="contact-page__panel" aria-labelledby="contact-panel-title">
+          <span className="contact-page__panel-kicker">Direct contact</span>
+          <h2 id="contact-panel-title">Choose your channel</h2>
+          <p className="contact-page__panel-copy">
+            Reach our team by email or start a conversation on WhatsApp.
+          </p>
+
+          <div className="contact-page__channels">
+            <a className="contact-channel contact-channel--email" href={`mailto:${CONTACT_EMAIL}`}>
+              <span className="contact-channel__icon">
+                <Mail size={20} aria-hidden="true" />
+              </span>
+              <span className="contact-channel__text">
+                <strong>Email our team</strong>
+                <small>{CONTACT_EMAIL}</small>
+              </span>
+              <ArrowUpRight className="contact-channel__arrow" size={19} aria-hidden="true" />
             </a>
+
             <a
+              className="contact-channel contact-channel--whatsapp"
               href={WHATSAPP_HREF}
               rel="noopener noreferrer"
               target="_blank"
-              className="inline-flex items-center gap-3 border-2 border-[#47BA74] text-[#47BA74] font-semibold px-8 py-4 rounded-2xl hover:bg-[#47BA74]/5 transition-colors w-full sm:w-auto justify-center"
             >
-              <MessageCircle size={20} aria-hidden="true" />
-              WhatsApp
+              <span className="contact-channel__icon">
+                <MessageCircle size={20} aria-hidden="true" />
+              </span>
+              <span className="contact-channel__text">
+                <strong>WhatsApp</strong>
+                <small>Start a chat</small>
+              </span>
+              <ArrowUpRight className="contact-channel__arrow" size={19} aria-hidden="true" />
             </a>
           </div>
-        </div>
+
+          <div className="contact-page__note">
+            <span className="contact-page__note-dot" />
+            <p>We respond to enquiries during business hours.</p>
+          </div>
+        </aside>
       </div>
     </section>
   );

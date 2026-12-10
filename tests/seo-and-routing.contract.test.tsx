@@ -1,10 +1,17 @@
-import { screen } from "@testing-library/react";
+import { cleanup, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { CAREERS_PAGE_ENABLED } from "../src/constants/features";
 import { APPROVED_FIREBASE_SPEC } from "./helpers/approved-spec";
 import { renderAppAt } from "./helpers/render-app";
 import { exists, readText } from "./helpers/repository";
 
-const publicRoutes = ["/", "/about", "/services", "/careers", "/contact"] as const;
+const publicRoutes = [
+  "/",
+  "/about",
+  "/services",
+  ...(CAREERS_PAGE_ENABLED ? ["/careers" as const] : []),
+  "/contact",
+] as const;
 
 describe("rendered production metadata", () => {
   it.each(publicRoutes)("renders canonical metadata for %s", (route) => {
@@ -22,6 +29,62 @@ describe("rendered production metadata", () => {
     renderAppAt("/");
     const description = document.head.querySelector<HTMLMetaElement>('meta[name="description"]');
     expect(description?.content.length ?? 0).toBeGreaterThanOrEqual(40);
+  });
+
+  it("exposes Careers navigation and its route only when enabled", () => {
+    renderAppAt("/");
+    expect(screen.queryAllByRole("link", { name: /careers/i }).length > 0)
+      .toBe(CAREERS_PAGE_ENABLED);
+    cleanup();
+
+    renderAppAt("/about");
+    expect(screen.queryAllByRole("link", { name: /careers/i }).length > 0)
+      .toBe(CAREERS_PAGE_ENABLED);
+    cleanup();
+
+    renderAppAt("/careers");
+    if (CAREERS_PAGE_ENABLED) {
+      expect(screen.getByRole("heading", { name: /current openings/i })).toBeVisible();
+    } else {
+      expect(screen.getByRole("heading", { name: /page not found/i })).toBeVisible();
+      const robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+      expect(robots?.content).toBe("noindex, nofollow");
+    }
+  });
+
+  it("links the Home scroll cue to its next section", () => {
+    renderAppAt("/");
+    const cue = screen.getByRole("link", { name: /scroll down to learn more/i });
+
+    expect(cue).toHaveAttribute("href", "#home-approach");
+    expect(document.getElementById("home-approach")).not.toBeNull();
+    cleanup();
+  });
+
+  it("does not render a scroll cue on About", () => {
+    renderAppAt("/about");
+    expect(screen.queryByRole("link", { name: /scroll down/i })).not.toBeInTheDocument();
+    cleanup();
+  });
+
+  it("links the Services hero action to the services catalog", () => {
+    renderAppAt("/services");
+    const link = screen.getByRole("link", { name: /explore our services/i });
+
+    expect(link).toHaveAttribute("href", "#digital-services");
+    expect(document.getElementById("digital-services")).not.toBeNull();
+  });
+
+  it("describes DotClass as a digital-services and support company on About", () => {
+    renderAppAt("/about");
+
+    expect(screen.getByRole("heading", { name: /tech that works for everyone/i })).toBeVisible();
+    expect(screen.getByText(/businesses and individuals get more from technology/i)).toBeVisible();
+    expect(screen.getByRole("heading", { name: /build your digital presence/i })).toBeVisible();
+    expect(screen.getByRole("heading", { name: /make work flow better/i })).toBeVisible();
+    expect(screen.getByRole("heading", { name: /get support with tech/i })).toBeVisible();
+    expect(screen.queryByText(/students empowered|countries reached|satisfaction rate/i))
+      .not.toBeInTheDocument();
   });
 });
 
@@ -45,6 +108,9 @@ describe("robots and sitemap discovery", () => {
         ? `${APPROVED_FIREBASE_SPEC.canonicalOrigin}/`
         : `${APPROVED_FIREBASE_SPEC.canonicalOrigin}${route}`;
       expect(sitemap, `Sitemap must include ${route}`).toContain(`<loc>${expected}</loc>`);
+    }
+    if (!CAREERS_PAGE_ENABLED) {
+      expect(sitemap).not.toContain("/careers");
     }
     expect(sitemap).not.toMatch(/<loc>http:|localhost|firebaseapp\.com|web\.app/i);
   });

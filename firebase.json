@@ -59,7 +59,7 @@
         ]
       },
       {
-        "source": "/dotclass-icon.svg",
+        "source": "/dotclass-logo.png",
         "headers": [
           {
             "key": "Cache-Control",
@@ -68,7 +68,7 @@
         ]
       },
       {
-        "source": "/dotclass-icon.png",
+        "source": "/dotclass-logo.png",
         "headers": [
           {
             "key": "Cache-Control",

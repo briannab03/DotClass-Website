@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { CAREERS_PAGE_ENABLED } from "../constants/features";
 
 const CANONICAL_ORIGIN = "https://www.dotclassja.com";
 
@@ -12,18 +13,20 @@ const ROUTE_METADATA: Record<string, { title: string; description: string }> = {
   "/about": {
     title: "About | DotClass",
     description:
-      "Learn about DotClass and our approach to creating practical technology solutions for organizations in Jamaica.",
+      "Meet DotClass: practical digital solutions and approachable software support for businesses and individuals.",
   },
   "/services": {
     title: "Services | DotClass",
     description:
       "Explore the digital and technology services DotClass provides to help organizations improve their online experiences.",
   },
-  "/careers": {
-    title: "Careers | DotClass",
-    description:
-      "Explore career opportunities at DotClass and help build useful, accessible technology for organizations and communities.",
-  },
+  ...(CAREERS_PAGE_ENABLED ? {
+    "/careers": {
+      title: "Careers | DotClass",
+      description:
+        "Explore career opportunities at DotClass and help build useful, accessible technology for organizations and communities.",
+    },
+  } : {}),
   "/contact": {
     title: "Contact | DotClass",
     description:

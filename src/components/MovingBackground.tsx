@@ -26,9 +26,12 @@ export default function MovingBackground({
   const useImage = Boolean(imageSrc) && (!useVideo || videoError)
 
   return (
-    <div className={`moving-bg ${className}`.trim()} aria-hidden="true">
+    <div className={`moving-bg ${className}`.trim()}>
       {/* Fallback: gradient + blobs when no media or video fails */}
-      <div className={`moving-bg__canvas ${useVideo || useImage ? 'moving-bg__canvas--behind' : ''}`}>
+      <div
+        className={`moving-bg__canvas ${useVideo || useImage ? 'moving-bg__canvas--behind' : ''}`}
+        aria-hidden="true"
+      >
         <div className="moving-bg__gradient" />
         <div className="moving-bg__blob moving-bg__blob--1" />
         <div className="moving-bg__blob moving-bg__blob--2" />
@@ -40,7 +43,7 @@ export default function MovingBackground({
 
       {/* Video layer: slow, high-quality loop (like w-background-video) */}
       {useVideo && videoSrc && (
-        <div className="moving-bg__video-wrap">
+        <div className="moving-bg__video-wrap" aria-hidden="true">
           <video
             className="moving-bg__video"
             src={videoSrc}
@@ -55,11 +58,16 @@ export default function MovingBackground({
 
       {/* GIF / image layer (alternative to video) */}
       {useImage && imageSrc && (
-        <div className="moving-bg__image" style={{ backgroundImage: `url(${imageSrc})` }} />
+        <div
+          className="moving-bg__image"
+          style={{ backgroundImage: `url(${imageSrc})` }}
+          aria-hidden="true"
+        />
       )}
 
       <div
         className={`moving-bg__overlay moving-bg__overlay--${overlayOpacity <= 0.25 ? 'light' : overlayOpacity <= 0.45 ? 'medium' : 'dark'}`}
+        aria-hidden="true"
       />
       {children && <div className="moving-bg__content">{children}</div>}
     </div>

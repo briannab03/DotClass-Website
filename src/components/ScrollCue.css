@@ -1,0 +1,32 @@
+.scroll-cue {
+  position: absolute;
+  right: clamp(1rem, 4vw, 2.5rem);
+  bottom: clamp(1.25rem, 3vw, 2rem);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(15, 31, 21, 0.55);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-cue:hover {
+  background: rgba(15, 31, 21, 0.8);
+  transform: translateY(2px);
+}
+
+.scroll-cue:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.scroll-cue-target {
+  scroll-margin-top: 6rem;
+}

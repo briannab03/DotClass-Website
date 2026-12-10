@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import clsx from "clsx";
+import { CAREERS_PAGE_ENABLED } from "../constants/features";
 
 /* -------------------------------------------------------
    Menu Configuration (Extensible)
@@ -13,7 +14,7 @@ const MENU_ITEMS = [
   { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
   { label: "Services", path: "/services" },
-  { label: "Careers", path: "/careers" },
+  ...(CAREERS_PAGE_ENABLED ? [{ label: "Careers", path: "/careers" }] : []),
   { label: "Contact Us", path: "/contact" },
 ];
 
@@ -54,7 +55,7 @@ export default function EliteNavbar() {
 
           <Link to="/" className="flex items-center gap-3 group">
             <span className="font-semibold tracking-tight text-lg">
-              <img src="/dotclass-logo.svg" alt="DotClass Logo" className="h-10" />
+              <img src="/dotclass-logo.png" alt="DotClass Logo" className="h-10" />
             </span>
           </Link>
 

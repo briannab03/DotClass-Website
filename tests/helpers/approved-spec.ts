@@ -46,7 +46,7 @@ export const APPROVED_FIREBASE_SPEC = {
       ],
     },
     {
-      source: "/dotclass-icon.png",
+      source: "/dotclass-logo.png",
       headers: [
         { key: "Cache-Control", value: "no-cache, max-age=0, must-revalidate" },
       ],

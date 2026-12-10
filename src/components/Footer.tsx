@@ -6,6 +6,7 @@ import {
   CONTACT_PHONE_HREF,
   WHATSAPP_HREF,
 } from "../constants/contact";
+import { CAREERS_PAGE_ENABLED } from "../constants/features";
 
 export default function Footer() {
   return (
@@ -20,7 +21,7 @@ export default function Footer() {
             <img src="/dotclass-logo.svg" alt="DotClass Logo" className="h-6" />
           </div>
           <p className="text-sm text-gray-500 max-w-xs mt-2 leading-relaxed">
-            We transform companies digitally. From websites and apps to automation, maintenance, and QA.
+            Digital solutions. Real-world support.
           </p>
         </div>
 
@@ -31,7 +32,9 @@ export default function Footer() {
             <Link to="/" className="text-sm text-gray-500 hover:text-[#47BA74] transition w-fit">Home</Link>
             <Link to="/about" className="text-sm text-gray-500 hover:text-[#47BA74] transition w-fit">About Us</Link>
             <Link to="/services" className="text-sm text-gray-500 hover:text-[#47BA74] transition w-fit">Services</Link>
-            <Link to="/careers" className="text-sm text-gray-500 hover:text-[#47BA74] transition w-fit">Careers</Link>
+            {CAREERS_PAGE_ENABLED && (
+              <Link to="/careers" className="text-sm text-gray-500 hover:text-[#47BA74] transition w-fit">Careers</Link>
+            )}
             <Link to="/contact" className="text-sm text-gray-500 hover:text-[#47BA74] transition w-fit">Contact Us</Link>
           </nav>
         </div>
