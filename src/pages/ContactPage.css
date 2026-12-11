@@ -6,7 +6,8 @@
   padding: clamp(2.5rem, 6vw, 5.5rem) var(--page-padding, 1rem);
   background:
     radial-gradient(circle at 88% 12%, rgba(71, 186, 116, 0.13), transparent 25rem),
-    #f2f6f1;
+    radial-gradient(circle at 8% 92%, rgba(74, 124, 155, 0.08), transparent 24rem),
+    #f8f9fa;
 }
 
 .contact-page::before {
@@ -43,7 +44,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 8% 100%, rgba(71, 186, 116, 0.24), transparent 24rem),
-    linear-gradient(145deg, #183d29 0%, #142d1e 100%);
+    linear-gradient(145deg, #1b2a4a 0%, #142d1e 100%);
   color: #fff;
 }
 
@@ -101,7 +102,7 @@
   max-width: 500px;
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(235, 122, 40, 0.48);
 }
 
 .contact-page__prompt h2 {
@@ -124,7 +125,7 @@
 }
 
 .contact-page__panel-kicker {
-  color: #398a55;
+  color: #4a7c9b;
   font-size: 0.76rem;
   font-weight: 750;
   letter-spacing: 0.13em;
@@ -187,6 +188,11 @@
   color: #32834e;
 }
 
+.contact-channel--email .contact-channel__icon {
+  background: #fff4ec;
+  color: #eb7a28;
+}
+
 .contact-channel__text {
   display: grid;
   min-width: 0;
@@ -222,6 +228,7 @@
   width: 0.45rem;
   height: 0.45rem;
   box-shadow: none;
+  background: #eb7a28;
 }
 
 .contact-page__note p {

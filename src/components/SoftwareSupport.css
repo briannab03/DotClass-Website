@@ -124,19 +124,23 @@
   padding: 1rem;
   border: 1px solid #e3ebe5;
   border-radius: 0.9rem;
-  background: #fbfdfb;
+  background: #f8f9fa;
 }
 
 .software-support-hours h3 {
   margin: 0;
-  color: #245c39;
+  color: #3aa757;
   font-size: 0.9rem;
   font-weight: 750;
 }
 
+.software-support-hours:nth-child(2) h3 {
+  color: #4a7c9b;
+}
+
 .software-support-hours p {
   margin: 0.45rem 0 0;
-  color: #46534a;
+  color: #646e78;
   font-size: 0.84rem;
   line-height: 1.55;
 }
@@ -144,10 +148,10 @@
 .software-support-availability__appointment {
   margin: 0;
   padding: 0.95rem 1rem;
-  border-left: 3px solid #47ba74;
+  border-left: 3px solid #eb7a28;
   border-radius: 0.35rem;
-  background: #f0f7f1;
-  color: #405047;
+  background: #fff4ec;
+  color: #222426;
   font-size: 0.83rem;
   line-height: 1.55;
 }
@@ -166,6 +170,14 @@
   background: #fff;
 }
 
+.software-support-category:nth-child(3n + 2) {
+  border-top: 3px solid #4a7c9b;
+}
+
+.software-support-category:nth-child(3n) {
+  border-top: 3px solid #eb7a28;
+}
+
 .software-support-category[open] {
   grid-column: 1 / -1;
   border-color: rgba(71, 186, 116, 0.55);
@@ -180,7 +192,7 @@
   gap: 0.75rem;
   padding: 0.85rem 1rem;
   border-radius: 12px;
-  color: #1a1c1b;
+  color: #1b2a4a;
   cursor: pointer;
   list-style: none;
   font-size: 0.92rem;
@@ -193,7 +205,7 @@
 
 .software-support-category summary::after {
   flex: 0 0 auto;
-  color: #32834e;
+  color: #eb7a28;
   content: "+";
   font-size: 1.3rem;
   line-height: 1;
@@ -205,7 +217,7 @@
 
 .software-support-category__count {
   margin-left: auto;
-  color: #68746c;
+  color: #646e78;
   font-size: 0.72rem;
   font-weight: 600;
   white-space: nowrap;
@@ -217,7 +229,7 @@
   gap: 0 1.25rem;
   margin: 0;
   padding: 0.25rem 1rem 1rem;
-  border-top: 1px solid #edf2ee;
+  border-top: 1px solid #e8f5ec;
   list-style: none;
 }
 
@@ -227,8 +239,8 @@
   justify-content: space-between;
   gap: 0.65rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid #f0f3f1;
-  color: #3e4a42;
+  border-bottom: 1px solid #e8f5ec;
+  color: #222426;
   font-size: 0.82rem;
   line-height: 1.45;
 }
@@ -237,8 +249,8 @@
   flex: 0 0 auto;
   padding: 0.25rem 0.45rem;
   border-radius: 999px;
-  background: #eaf6ee;
-  color: #23643a;
+  background: #e8f5ec;
+  color: #3aa757;
   font-size: 0.66rem;
   font-weight: 700;
   line-height: 1.25;
@@ -246,18 +258,18 @@
 }
 
 .software-support-delivery--in-person {
-  background: #fff1e6;
-  color: #99501e;
+  background: #fff4ec;
+  color: #eb7a28;
 }
 
 .software-support-delivery--remote {
-  background: #edf2ff;
-  color: #435d9a;
+  background: #4a7c9b;
+  color: #fff;
 }
 
 .software-support-page {
-  background: #f7f8f4;
-  color: #1a1c1b;
+  background: #f8f9fa;
+  color: #222426;
 }
 
 .software-support-page__hero {
@@ -265,8 +277,9 @@
   padding: clamp(3rem, 7vw, 6rem) var(--page-padding, 1rem)
     clamp(5rem, 8vw, 6rem);
   background:
-    radial-gradient(circle at 90% 10%, rgba(71, 186, 116, 0.14), transparent 28rem),
-    linear-gradient(135deg, #f8faf6 0%, #edf4ed 100%);
+    radial-gradient(circle at 88% 8%, rgba(74, 124, 155, 0.14), transparent 28rem),
+    radial-gradient(circle at 8% 92%, rgba(235, 122, 40, 0.08), transparent 24rem),
+    linear-gradient(135deg, #f8f9fa 0%, #e8f5ec 100%);
 }
 
 .software-support-page__hero .scroll-cue {
@@ -298,7 +311,7 @@
 
 .software-support-page__eyebrow {
   display: inline-block;
-  color: #368b56;
+  color: #4a7c9b;
   font-size: 0.76rem;
   font-weight: 750;
   letter-spacing: 0.14em;
@@ -307,7 +320,7 @@
 
 .software-support-page__hero-copy h1 {
   margin: 0.9rem 0 0;
-  color: #1a1c1b;
+  color: #1b2a4a;
   font-size: clamp(2.8rem, 5.8vw, 5rem);
   font-weight: 850;
   line-height: 1;
@@ -317,7 +330,7 @@
 .software-support-page__hero-copy > p {
   max-width: 560px;
   margin: 1.4rem 0 0;
-  color: #58645c;
+  color: #646e78;
   font-size: clamp(1rem, 1.4vw, 1.1rem);
   line-height: 1.75;
 }
@@ -331,8 +344,8 @@
   margin-top: 1.6rem;
   padding: 0.8rem 1.2rem;
   border-radius: 999px;
-  background: #1a3b28;
-  color: #fff;
+  background: #eb7a28;
+  color: #222426;
   font-weight: 700;
   text-decoration: none;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -340,7 +353,8 @@
 
 .software-support-page__hero-link:hover {
   transform: translateY(-2px);
-  background: #286440;
+  background: #1b2a4a;
+  color: #fff;
 }
 
 .software-support-page__visual {
@@ -350,6 +364,7 @@
   justify-content: center;
   padding: clamp(1.75rem, 4vw, 3rem);
   border: 1px solid rgba(255, 255, 255, 0.78);
+  border-top: 3px solid #4a7c9b;
   border-radius: 2rem;
   background: rgba(255, 255, 255, 0.84);
   box-shadow: 0 28px 80px rgba(24, 50, 33, 0.12);
@@ -361,14 +376,14 @@
   height: 68px;
   place-items: center;
   border-radius: 1.2rem;
-  background: #e7f4e9;
-  color: #368b56;
+  background: #4a7c9b;
+  color: #fff;
 }
 
 .software-support-page__visual > p {
   max-width: 350px;
   margin: 1.3rem 0 0;
-  color: #1a1c1b;
+  color: #1b2a4a;
   font-size: clamp(1.45rem, 3vw, 2rem);
   font-weight: 750;
   line-height: 1.2;
@@ -389,10 +404,15 @@
   gap: 0.4rem;
   padding: 0.45rem 0.7rem;
   border-radius: 999px;
-  background: #f0f7f1;
-  color: #32834e;
+  background: #e8f5ec;
+  color: #3aa757;
   font-size: 0.72rem;
   font-weight: 700;
+}
+
+.software-support-page__visual-tags span:nth-child(2) {
+  background: #fff4ec;
+  color: #eb7a28;
 }
 
 .software-support-page__availability,
@@ -411,7 +431,7 @@
 
 .software-support-page__section-heading h2 {
   margin: 0.65rem 0 0;
-  color: #1a1c1b;
+  color: #1b2a4a;
   font-size: clamp(1.9rem, 4vw, 3rem);
   font-weight: 800;
   line-height: 1.1;
@@ -420,7 +440,7 @@
 
 .software-support-page__section-heading > p {
   margin: 0.75rem 0 0;
-  color: #68746c;
+  color: #646e78;
   font-size: 0.98rem;
   line-height: 1.65;
 }
@@ -449,6 +469,7 @@
   font-size: clamp(1.7rem, 3.3vw, 2.5rem);
   font-weight: 800;
   letter-spacing: -0.045em;
+  color: #1b2a4a;
 }
 
 .software-support-page__contact .software-support-page__hero-link {

@@ -1,7 +1,7 @@
 .about-page {
   min-height: 100vh;
-  background: #f7f8f4;
-  color: #1a1c1b;
+  background: #f8f9fa;
+  color: #222426;
 }
 
 .about-hero {
@@ -61,7 +61,7 @@
 
 .about-hero__eyebrow {
   margin-bottom: 1.3rem;
-  color: #bdeec9;
+  color: #fff4ec;
 }
 
 .about-hero__title {
@@ -121,8 +121,8 @@
 }
 
 .about-hero__contact {
-  background: #47ba74;
-  color: #102719;
+  background: #eb7a28;
+  color: #222426;
 }
 
 .about-hero__contact:hover,
@@ -132,12 +132,13 @@
 }
 
 .about-hero__contact:hover {
-  background: #73d394;
+  background: #1b2a4a;
+  color: #fff;
 }
 
 .about-hero__contact:focus-visible,
 .about-cta__link:focus-visible {
-  outline: 3px solid #91e5a5;
+  outline: 3px solid #eb7a28;
   outline-offset: 4px;
 }
 
@@ -189,6 +190,16 @@
   border-radius: 0.9rem;
   background: #eaf5ec;
   color: #32834e;
+}
+
+.about-service-card:nth-child(2) .about-service-card__icon {
+  background: #4a7c9b;
+  color: #fff;
+}
+
+.about-service-card:nth-child(3) .about-service-card__icon {
+  background: #fff4ec;
+  color: #eb7a28;
 }
 
 .about-service-card h3 {

@@ -656,7 +656,7 @@
 
 .services-hero__title span {
   display: block;
-  color: #3ba765;
+  color: #4a7c9b;
   font-style: italic;
 }
 
@@ -690,24 +690,25 @@
 .services-hero__primary {
   padding: 0.8rem 1.2rem;
   border-radius: 999px;
-  background: #1a3b28;
-  color: #fff;
+  background: #eb7a28;
+  color: #222426;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .services-hero__primary:hover {
   transform: translateY(-2px);
-  background: #286440;
+  background: #1b2a4a;
+  color: #fff;
 }
 
 .services-hero__secondary {
-  color: #245c39;
+  color: #4a7c9b;
 }
 
 .services-hero__primary:focus-visible,
 .services-hero__secondary:focus-visible,
 .service-card__cta:focus-visible {
-  outline: 3px solid #398a55;
+  outline: 3px solid #eb7a28;
   outline-offset: 4px;
 }
 
@@ -756,7 +757,7 @@
 }
 
 .services-hero__status {
-  color: #398a55;
+  color: #eb7a28;
 }
 
 .services-hero__visual-icon {
@@ -784,7 +785,7 @@
 }
 
 .services-hero__visual-card > p em {
-  color: #3ba765;
+  color: #eb7a28;
   font-style: normal;
 }
 
@@ -878,7 +879,18 @@
   margin-bottom: 1.4rem;
   border: 0;
   border-radius: 0.9rem;
-  background: #eaf5ec;
+  background: #e8f5ec;
+  color: #3aa757;
+}
+
+.services-grid .service-card:nth-child(3n + 2) .service-card__icon-wrap {
+  background: #4a7c9b;
+  color: #fff;
+}
+
+.services-grid .service-card:nth-child(3n) .service-card__icon-wrap {
+  background: #fff4ec;
+  color: #eb7a28;
 }
 
 .services-grid .service-card__title {
@@ -905,12 +917,33 @@
 }
 
 .services-grid .service-card__cta:hover {
-  color: #1a1c1b;
+  color: #1b2a4a;
+}
+
+.services-grid .service-card:nth-child(3n + 2) .service-card__cta {
+  color: #4a7c9b;
+}
+
+.services-grid .service-card:nth-child(3n) .service-card__cta {
+  color: #eb7a28;
 }
 
 .services-cta {
   padding-top: clamp(3.5rem, 7vw, 5.5rem);
   padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  background: #1b2a4a;
+  color: #fff;
+}
+
+.services-cta .btn-primary {
+  background: #eb7a28;
+  color: #222426;
+  box-shadow: 0 6px 20px rgba(235, 122, 40, 0.28);
+}
+
+.services-cta .btn-primary:hover {
+  background: #fff4ec;
+  color: #1b2a4a;
 }
 
 @media (max-width: 900px) {
